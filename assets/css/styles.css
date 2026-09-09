@@ -289,7 +289,7 @@ strong { color: var(--navy); font-weight: 600; }
 .is-stuck .header-pill { box-shadow: 0 14px 40px rgba(16, 27, 38, .2); background: #fff; }
 
 .logo { display: inline-flex; align-items: center; text-decoration: none; flex: none; }
-.logo svg { height: 2.7rem; width: auto; }
+.logo svg, .logo img { height: 2.9rem; width: auto; }
 
 .main-nav { margin-inline: auto; }
 .main-nav > ul { display: flex; align-items: center; gap: .15rem; list-style: none; margin: 0; padding: 0; }
@@ -421,7 +421,7 @@ body.nav-open .nav-toggle .icon-close { display: block; }
 @media (min-width: 1061px) { .mobile-nav-ctas { display: none; } }
 @media (max-width: 560px) {
   .header-pill { padding-left: 1rem; }
-  .logo svg { height: 2.1rem; }
+  .logo svg, .logo img { height: 2.1rem; }
   .header-ctas .btn--call { padding: .6rem 1rem; font-size: .78rem; }
 }
 
@@ -881,7 +881,7 @@ body.nav-open .nav-toggle .icon-close { display: block; }
   position: relative; z-index: 2;
 }
 @media (min-width: 900px) { .footer-main { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2rem; } }
-.footer-brand .logo svg { height: 3rem; }
+.footer-brand .logo svg, .footer-brand .logo img { height: 3.4rem; }
 .newsletter-title { font-family: var(--font-display); color: #fff; font-size: 1.6rem; margin: 1.5rem 0 1rem; }
 .newsletter-form { display: flex; align-items: center; gap: .5rem; max-width: 20rem; border-bottom: 1.5px solid rgba(255, 255, 255, .3); padding-bottom: .5rem; }
 .newsletter-form input {
@@ -958,6 +958,36 @@ body.nav-open .nav-toggle .icon-close { display: block; }
 .page-404 .code { font-family: var(--font-display); font-size: clamp(5rem, 14vw, 9rem); color: var(--gold); line-height: 1; }
 
 /* Team cards */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Footer lockup: the single logo asset reversed out to white on the dark ground */
+.logo--reversed img { filter: brightness(0) invert(1); }
+
+/* Wordmark fallback — shown only if the logo image fails to load and removes itself */
+.logo-text {
+  font-family: var(--font-display); font-size: 1.35rem; letter-spacing: .02em;
+  color: var(--gold-text); white-space: nowrap;
+}
+.logo-text b { font-weight: 400; color: var(--navy); }
+.logo--reversed .logo-text, .logo--reversed .logo-text b { color: #fffdf9; }
+.logo img + .logo-text { display: none; }
+
+/* Long client headings sit a step down so a hero never fills the whole viewport */
+.hero-photo h1.h1--long { font-size: clamp(2rem, 4.4vw, 3.4rem); max-width: 20ch; }
+
+/* Featured practitioner profiles */
+.team-features { display: grid; gap: 3.5rem; margin-bottom: 1rem; }
+.team-feature { align-items: start; }
+.team-feature .team-photo { position: sticky; top: 7rem; }
+.team-feature .role { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); font-weight: 600; display: block; margin-bottom: .55rem; }
+.team-feature .team-name { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: 1rem; }
+.team-feature .team-photo { aspect-ratio: 4 / 4.6; max-width: 26rem; justify-self: center; width: 100%; }
+.team-feature .team-photo img { width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: top center; }
+.team-feature p { max-width: 38rem; }
+
 .team-card .avatar-photo { border-radius: var(--r-tile); overflow: hidden; aspect-ratio: 4 / 3.4; }
 .team-card .avatar-photo img { width: 100%; height: 100%; object-fit: cover; }
 .team-card .role { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-text); font-weight: 600; }
